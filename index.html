@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WildFlow: Monocular Dynamic SLAM via Online Flow Residual Learning">
+  <meta name="keywords" content="WildFlow, dynamic SLAM, optical flow, uncertainty, camera tracking">
+  <title>WildFlow: Monocular Dynamic SLAM via Online Flow Residual Learning</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/wildflow.css">
+</head>
+<body>
+  <section class="hero publication-header">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">
+              <span class="method-name">WildFlow</span>
+              <span class="paper-title">Monocular Dynamic SLAM via Online Flow Residual Learning</span>
+            </h1>
+            <div class="is-size-4 publication-venue">arXiv preprint</div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://www.linkedin.com/in/namtae-kim-a9254129a" target="_blank" rel="noopener noreferrer">Namtae Kim</a></span>,
+              <span class="author-block"><a href="https://www.haebeom.com/" target="_blank" rel="noopener noreferrer">Haebeom Jung</a></span>,
+              <span class="author-block"><a href="https://jaesik.info/" target="_blank" rel="noopener noreferrer">Jaesik Park</a></span>
+            </div>
+            <div class="is-size-6 affiliation">Seoul National University, Republic of Korea</div>
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block"><a href="static/paper.pdf" class="external-link button is-normal is-rounded is-dark">Paper</a></span>
+                <span class="link-block"><button type="button" class="external-link button is-normal is-rounded is-dark" disabled aria-disabled="true">Code</button></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section teaser-section" aria-label="WildFlow overview">
+    <div class="container is-max-desktop">
+      <figure class="teaser-figure">
+        <a href="static/images/teaser.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the WildFlow teaser figure at full resolution">
+          <img src="static/images/teaser.png" alt="Input video frames lead to a reconstructed street scene with camera poses and learned uncertainty maps highlighting moving objects.">
+        </a>
+        <figcaption class="content has-text-grey">
+          From a monocular video, <strong>WildFlow</strong> reconstructs the scene and camera trajectory while learning uncertainty for dynamic regions.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section hero abstract-section" id="overview">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>Most visual SLAM systems assume a static scene, which can limit tracking and reconstruction accuracy in dynamic environments. We present <strong>WildFlow</strong>, a monocular dynamic SLAM pipeline that learns per-pixel uncertainty online from optical flow. The predicted uncertainty reduces the influence of dynamic object on camera tracking. We robustly fit rigid flow to optical flow and define the differences between them as flow residuals. We use these noisy residuals from multiple keyframes to train a predictor conditioned on pretrained visual features, rather than to identify dynamic regions directly. This allows motion evidence from other keyframes to inform uncertainty predictions at pixels with similar visual features. The predicted uncertainty rescales correspondence confidence in bundle adjustment. Our system uses monocular RGB input without predefined semantic categories. Across Bonn, TUM, Wild-SLAM, and DROID-W, <strong>WildFlow</strong> achieves the best average camera tracking accuracy among the compared methods. Ablations show that learning uncertainty from flow residuals yields lower tracking error than using the residuals directly. The system processes the evaluated indoor benchmarks at around 10 FPS.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section method-section" id="method">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+      <figure class="method-overview">
+        <a href="static/images/pipeline.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the WildFlow pipeline figure at full resolution">
+          <img src="static/images/pipeline.png" alt="WildFlow pipeline: RGB video supplies depth, optical flow, and visual features; multi-frame flow residuals train an uncertainty predictor, and its uncertainty weights bundle adjustment for pose and scene geometry.">
+        </a>
+        <figcaption class="content has-text-grey">
+          <strong>WildFlow pipeline.</strong> The system compares optical flow with rigid flow predicted from the current pose and depth. Residuals from multiple frames train a feature-conditioned uncertainty predictor online. Its predictions then down-weight unreliable correspondences in bundle adjustment, refining camera poses and scene geometry.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section qualitative-section" id="results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Qualitative Results</h2>
+
+      <div class="video-category wild-viewer">
+        <h3 class="title is-4 has-text-centered">In-the-Wild Videos</h3>
+        <div class="results-carousel carousel-wide" data-carousel>
+          <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous in-the-wild result">‹</button>
+          <div class="carousel-window"><div class="carousel-track">
+            <article class="carousel-item"><video autoplay muted loop playsinline controls preload="metadata" aria-label="YouTube 4 result" src="static/videos/in-the-wild/youtube4.mp4"></video></article>
+            <article class="carousel-item"><video autoplay muted loop playsinline controls preload="metadata" aria-label="YouTube 5 result" src="static/videos/in-the-wild/youtube5.mp4"></video></article>
+            <article class="carousel-item"><video autoplay muted loop playsinline controls preload="metadata" aria-label="YouTube 8 result" src="static/videos/in-the-wild/youtube8.mp4"></video></article>
+          </div></div>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next in-the-wild result">›</button>
+        </div>
+      </div>
+      <div class="video-category casual-viewer">
+        <h3 class="title is-4 has-text-centered">Casually Captured Videos</h3>
+        <div class="results-carousel" data-carousel>
+          <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous casually captured video">‹</button>
+          <div class="carousel-window"><div class="carousel-track">
+            <article class="carousel-item"><video autoplay muted loop playsinline preload="metadata" aria-label="Backpack video" src="static/videos/casual/backpack.mp4"></video></article>
+            <article class="carousel-item"><video autoplay muted loop playsinline preload="metadata" aria-label="Cat video" src="static/videos/casual/cat.mp4"></video></article>
+            <article class="carousel-item"><video autoplay muted loop playsinline preload="metadata" aria-label="Dog video" src="static/videos/casual/dog.mp4"></video></article>
+            <article class="carousel-item"><video autoplay muted loop playsinline preload="metadata" aria-label="Teddy video" src="static/videos/casual/teddy.mp4"></video></article>
+            <article class="carousel-item"><video autoplay muted loop playsinline preload="metadata" aria-label="Spin video" src="static/videos/casual/spin.mp4"></video></article>
+          </div></div>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next casually captured video">›</button>
+        </div>
+      </div>
+
+      <div class="video-category pose-viewer">
+        <h3 class="title is-4 has-text-centered">Pose Comparisons</h3>
+        <div class="results-carousel carousel-wide" data-carousel>
+          <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous pose comparison">‹</button>
+          <div class="carousel-window"><div class="carousel-track">
+            <article class="carousel-item"><video autoplay muted loop playsinline controls preload="metadata" aria-label="TUM f3/wr pose comparison" src="static/videos/pose-comparison/f3-wr.mp4"></video><h4>TUM f3/wr</h4></article>
+            <article class="carousel-item"><video autoplay muted loop playsinline controls preload="metadata" aria-label="Downtown2 pose comparison" src="static/videos/pose-comparison/downtown2.mp4"></video><h4>Downtown2</h4></article>
+            <article class="carousel-item"><video autoplay muted loop playsinline controls preload="metadata" aria-label="Table2 pose comparison" src="static/videos/pose-comparison/table2.mp4"></video><h4>Table2</h4></article>
+          </div></div>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next pose comparison">›</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section has-background-light" id="citation">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3 has-text-centered">Citation</h2>
+      <pre><code>@article{kim2026wildflow,
+  title={WildFlow: Monocular Dynamic SLAM via Online Flow Residual Learning},
+  author={Kim, Namtae and Jung, Haebeom and Park, Jaesik},
+  note={arXiv preprint}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="content has-text-centered">
+      <p>WildFlow · Monocular Dynamic SLAM via Online Flow Residual Learning</p>
+      <p>This page uses the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>, adopted from <a href="https://nerfies.github.io/" target="_blank" rel="noopener noreferrer">Nerfies</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach(carousel => {
+      const track = carousel.querySelector('.carousel-track');
+      const distance = () => track.firstElementChild.getBoundingClientRect().width + 10;
+      const wideVideos = carousel.classList.contains('carousel-wide') ? [...track.querySelectorAll('video')] : [];
+      if (wideVideos.length) {
+        wideVideos.forEach(video => {
+          video.autoplay = false;
+          video.pause();
+        });
+        wideVideos[0].play().catch(() => {});
+      }
+      let moving = false;
+      let direction = null;
+      carousel.querySelector('.carousel-next').addEventListener('click', () => {
+        if (moving) return;
+        moving = true;
+        direction = 'next';
+        wideVideos.forEach(video => video.pause());
+        track.style.transition = 'transform .35s ease';
+        track.style.transform = `translateX(-${distance()}px)`;
+      });
+      carousel.querySelector('.carousel-previous').addEventListener('click', () => {
+        if (moving) return;
+        moving = true;
+        direction = 'previous';
+        wideVideos.forEach(video => video.pause());
+        track.style.transition = 'none';
+        track.prepend(track.lastElementChild);
+        track.style.transform = `translateX(-${distance()}px)`;
+        track.getBoundingClientRect();
+        track.style.transition = 'transform .35s ease';
+        track.style.transform = 'translateX(0)';
+      });
+      track.addEventListener('transitionend', event => {
+        if (event.target !== track || event.propertyName !== 'transform') return;
+        if (direction === 'next') {
+          track.append(track.firstElementChild);
+        }
+        track.style.transition = 'none';
+        track.style.transform = 'translateX(0)';
+        if (wideVideos.length) {
+          const visibleVideo = track.firstElementChild.querySelector('video');
+          visibleVideo.currentTime = 0;
+          visibleVideo.play().catch(() => {});
+        }
+        direction = null;
+        moving = false;
+      });
+    });
+  </script>
+</body>
+</html>
