@@ -1,6 +1,6 @@
 # WildFlow project page
 
-The project page uses the author names and affiliation from the local arXiv-version manuscript. The linked paper PDF is copied to `static/paper.pdf`.
+The project page uses the author names and affiliation from the local arXiv-version manuscript. The arXiv button links to `https://arxiv.org/abs/2612.03881`; a local copy of the manuscript remains at `static/paper.pdf`.
 
 The figure beneath the title comes from `WildFlow_arxiv_v1/source/0_teasor_v6.pdf`. The page displays `static/images/teaser.png`; clicking it opens the source vector figure at `static/images/teaser.pdf`.
 
@@ -8,7 +8,7 @@ The Method section displays the paper's pipeline figure from `WildFlow_arxiv_v1/
 
 ## Video file naming
 
-All three video groups use a horizontal carousel with circular left/right arrows. The casually captured group shows three clips at once on desktop, matching the DyCheck video carousel on the DROID-W project page. The wide pose and in-the-wild videos show one clip at a time, with arrows beside the video and native video controls for seeking. Each wide video restarts at 0 seconds when selected, including after cycling through the carousel. Author names link to their personal pages as on the DCF-3DGS page. The paper button opens the local arXiv-version PDF at `static/paper.pdf`.
+All three video groups use a horizontal carousel with circular left/right arrows. The casually captured group shows three clips at once on desktop, matching the DyCheck video carousel on the DROID-W project page. The wide pose and in-the-wild videos show one clip at a time, with arrows beside the video and native video controls for seeking. Each wide video restarts at 0 seconds when selected, including after cycling through the carousel. Author names link to their personal pages as on the DCF-3DGS page.
 
 | Group | Source clip | Destination |
 | --- | --- | --- |
