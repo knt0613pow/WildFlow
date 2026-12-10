@@ -87,6 +87,7 @@ body {
 .carousel-wide .carousel-item video { height: auto; max-height: none; object-fit: cover; background: #fff; }
 .pose-viewer .carousel-item video { aspect-ratio: 2904 / 1300; }
 .wild-viewer .carousel-item video { aspect-ratio: 2904 / 1416; }
+.benchmark-viewer .carousel-item video { aspect-ratio: 2904 / 1392; }
 
 @media screen and (max-width: 768px) {
   .results-carousel .carousel-item { flex-basis: 100%; }

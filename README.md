@@ -8,7 +8,7 @@ The Method section displays the paper's pipeline figure from `WildFlow_arxiv_v1/
 
 ## Video file naming
 
-All three video groups use a horizontal carousel with circular left/right arrows. The casually captured group shows three clips at once on desktop, matching the DyCheck video carousel on the DROID-W project page. The wide pose and in-the-wild videos show one clip at a time, with arrows beside the video and native video controls for seeking. Each wide video restarts at 0 seconds when selected, including after cycling through the carousel. Author names link to their personal pages as on the DCF-3DGS page.
+All four video groups use a horizontal carousel with circular left/right arrows. The casually captured group shows three clips at once on desktop, matching the DyCheck video carousel on the DROID-W project page. The wide pose, in-the-wild, and benchmark videos show one clip at a time, with arrows beside the video and native video controls for seeking. Each wide video restarts at 0 seconds when selected, including after cycling through the carousel. Author names link to their personal pages as on the DCF-3DGS page.
 
 | Group | Source clip | Destination |
 | --- | --- | --- |
@@ -23,6 +23,10 @@ All three video groups use a horizontal carousel with circular left/right arrows
 | In the wild | `youtube4.mov` | `static/videos/in-the-wild/youtube4.mp4` |
 | In the wild | `youtube5.mov` | `static/videos/in-the-wild/youtube5.mp4` |
 | In the wild | `youtube8.mov` | `static/videos/in-the-wild/youtube8.mp4` |
+| Benchmark | `bonn.mov` | `static/videos/benchmark/bonn.mp4` |
+| Benchmark | `wild.mov` | `static/videos/benchmark/wild.mp4` |
+
+The benchmark MOV files were remuxed to MP4 with stream copy and `+faststart`; the H.264 video was not re-encoded. Only the MP4 files are included in the project page repository.
 
 Older duplicate variants are omitted when a `_v2`/`_V2` clip exists. `X_video_*` supplementary submission videos are excluded. `downtown2_2x.mov` is omitted as an alternate version of the Downtown2 pose-comparison clip.
 
